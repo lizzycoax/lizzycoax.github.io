@@ -117,7 +117,8 @@ ord = (num, seq) =>
 		x && ("ω" + (i == 0 ? "" : `<sup>${i + 1}</sup>`) + (x == 1 ? "" : x))
 	)
 	).filter(x => x).reverse().join(" + ")
-	+ (seq && !base2[8] ? " × " : " + ") + num
+	+ (seq && !base2.some((x, i) => i >= 9 && i <= 10 && x) && base2[8] == 1
+		? "" : seq && !base2[8] ? " × " : " + ") + num
 );
 
 display2 = d =>
