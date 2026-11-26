@@ -1,14 +1,15 @@
 dict = ["Ki", "Mi", "Gi", "Ti", "Pi", "Ei", "Zi", "Yi", "Ri", "Qi"];
 names =
 [
-	"×", "××", "×××", "××××", "↑↑", "↑↑↑", "↑↑↑↑", "ω", "ωω", "ωωω"
+	"×", "××", "×××", "××××", "↑↑", "↑↑↑", "↑↑↑↑", "ω", "ωω", "ωωω",
+	"ω↑", "ω↑↑"
 ];
 base = 0;
 machines = null;
 base2 = Array(names.length + 1).fill(0);
 nodes = [];
 unlocked = 4;
-progress = Array(names.length + 1).fill(0);
+progress = Array(names.length).fill(0);
 completed = 0;
 mode = 0;
 b = 10;
@@ -72,8 +73,6 @@ gain = d =>
 	base += machines.map((x, i) => persec(i) * x.n)
 		.reduce((x, y) => x + y, 0) * d
 );
-
-ngu.onclick = () => (base += unlocked - 3, gain(0.1), left = 1);
 
 buy = i =>
 (
