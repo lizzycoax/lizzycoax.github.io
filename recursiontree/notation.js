@@ -8,7 +8,7 @@ ord = (num, seq) =>
 			? seq && !x ? num : `ω<sup>${x}</sup>${!seq ? `` : `[${num}]`}`
 			: (
 				!seq ? x : arr.every(x => !x) ? `${x}${num}`
-				: !arr[0] ? `${x} × ${num}` : `${x} + ${num}`
+				: !base2[8] ? `${x} × ${num}` : `${x} + ${num}`
 			)
 		)
 		)(arr.map((x, i) =>
