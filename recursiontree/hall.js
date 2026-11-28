@@ -6,7 +6,9 @@ googolisms =
 	"Trialogue", "Googolplex", "Googolplexichime",
 	"Tetralogue", "Googolduplex", "Googolduplexichime",
 	"Decker", "Tria-taxis", "Tetra-taxis",
-	"Fancy K", "Super K", "Tetra-petaxis",
+	`<img src="https://static.wikia.nocookie.net/googology/images`
+		+ `/4/43/FancyK.png" style="filter: invert(0.95) brightness(2);">`,
+		"Super K", "Tetra-petaxis",
 	"Deka-petaxis", "Tria-exaxis", "Tetra-exaxis",
 	"Tridecal", "Grand tridecal", "Great tridecal",
 	"General", "Grand tetradecal", "Great tetradecal",
