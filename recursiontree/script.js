@@ -4,11 +4,16 @@ names =
 	"×", "××", "×××", "××××", "↑↑", "↑↑↑", "↑↑↑↑", "ω", "ωω", "ωωω",
 	"ω↑", "ω↑↑"
 ];
+structure =
+[
+	[-1], [0], [1, 4], [2, 5], [3, 6], [7], [8, 10], [9, 11]
+];
 base = 0;
 machines = null;
 base2 = Array(names.length + 1).fill(0);
 nodes = [];
 unlocked = 4;
+achieved = 0;
 progress = Array(names.length).fill(0);
 completed = 0;
 mode = 0;
@@ -57,7 +62,7 @@ display = d =>
 			)
 			)(number.innerHTML.split(""), x.split("")), 1.5))
 		),
-		number.innerHTML = x,
+		number.innerHTML = x + "B",
 		chipdiv.setAttribute("style", `--l:${left};--r:${right}`),
 		left = left * 0.5 ** (d * 2),
 		right = right * 0.5 ** (d * 2),
@@ -146,6 +151,9 @@ base = (saved =>
 unlocked = (saved =>
 	saved ? JSON.parse(saved) : unlocked)(localStorage.getItem("unlocked"));
 
+achieved = (saved =>
+	saved ? JSON.parse(saved) : achieved)(localStorage.getItem("achieved"));
+
 make.innerHTML = unlocked == 4 ? `Compute a byte of data`
 	: `Compute ${unlocked - 3} bytes of data`;
 
@@ -166,6 +174,7 @@ save = d =>
 			({n: x.n, locked: x.button.classList.contains("locked")})))),
 		localStorage.setItem("base2", JSON.stringify(base2)),
 		localStorage.setItem("unlocked", JSON.stringify(unlocked)),
+		localStorage.setItem("achieved", JSON.stringify(achieved)),
 		localStorage.setItem("time", JSON.stringify(new Date().getTime())),
 		scrubbutton.innerHTML = "Delete data"
 	),
@@ -179,6 +188,7 @@ scrub = () =>
 	localStorage.removeItem("nodes"),
 	localStorage.removeItem("base2"),
 	localStorage.removeItem("unlocked"),
+	localStorage.removeItem("achieved"),
 	localStorage.removeItem("time"),
 	lsave = 0,
 	savebutton.innerHTML = `Save data (${format(Math.floor(30 - lsave))}s)`,

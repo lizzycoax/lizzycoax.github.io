@@ -114,10 +114,7 @@ nodes = names.map((x, i) => ({n: 0, locked: i > 0}));
 )(localStorage.getItem("nodes"));
 
 tree.innerHTML =
-	[
-		[-1], [0], [1, 4], [2, 5], [3, 6], [7], [8, 10], [9, 11]
-	]
-	.map(x =>
+	structure.map(x =>
 	(
 		`<div class="inner xcenter"><div class="inner horizontal">`
 		+ x.map(i =>
@@ -157,12 +154,36 @@ nodes =
 				button.removeAttribute("disabled"),
 				button.setAttribute("class", "unselected")
 			)),
-			button.setAttribute("disabled", true),
+			button.setAttribute("disabled", ""),
 			button.setAttribute("class", "selected")
 		)
 	))
 )
 )([manual, auto, mauto]);
+
+(menus =>
+(
+	menus.forEach(menu =>
+	(
+		document.querySelector(`#${menu}button`).onclick = () =>
+		(
+			menus.forEach(menu =>
+			(
+				document.querySelector(`#${menu}div`).classList.add("hidden"),
+				document.querySelector(`#${menu}button`)
+					.removeAttribute("disabled"),
+				document.querySelector(`#${menu}button`)
+					.setAttribute("class", "unselected")
+			)),
+			document.querySelector(`#${menu}div`).classList.remove("hidden"),
+			document.querySelector(`#${menu}button`)
+				.setAttribute("disabled", ""),
+			document.querySelector(`#${menu}button`)
+				.setAttribute("class", "selected")
+		)
+	))
+)
+)(["tree", "hall"]);
 
 (l => l && (gain2((new Date().getTime() - JSON.parse(l)) / 1000)))(
 	localStorage.getItem("time"));

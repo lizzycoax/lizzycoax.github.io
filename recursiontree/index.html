@@ -11,8 +11,9 @@
 			><div id="left" class="inner"
 				><div id="chipdiv" class="inner center hit"
 					><span
-						>You have <span id="number">0</span>B of data<br
-						><span id="nps" class="small">0/s</span
+						>You have <span id="number" class="number"
+							>0B</span> of data<br
+						><span id="nps" class="small number">0/s</span
 					></span
 				></div
 				><div class="inner horizontal"
@@ -32,21 +33,42 @@
 			><div id="middle" class="inner"
 				><div class="inner hit"
 					><span class="uncenter"
-						>Your googolism is <span id="googol">0</span
+						>Your googolism is <span
+							id="googol" class="number">0</span
 					></span
 				></div
-				><div class="inner xcenter"
-					><div class="inner horizontal"
-						><button id="manual" class="selected" disabled
-							>Manual</button
-						><button id="auto" class="unselected">Add auto</button
-						><button id="mauto" class="unselected">Max auto</button
+				><div class="inner sidebar"
+					><div class="inner front zero"
+						><div class="inner"
+							><button id="treebutton" class="selected"
+								disabled>Recursion tree</button
+							><button id="hallbutton" class="unselected"
+								>Number hall</button
+						></div
 					></div
-				></div
-				><p>Recursion tree v<sup>v<sup>v</sup></sup
-					>3<sup>2<sup>1</sup></sup></p
-				><div class="inner scroll zero"
-					><div id="tree" class="inner"></div
+					><div id="treediv" class="inner middlediv"
+						><div class="inner xcenter"
+							><div class="inner horizontal"
+								><button id="manual" class="selected" disabled
+									>Manual</button
+								><button id="auto" class="unselected"
+									>Add auto</button
+								><button id="mauto" class="unselected"
+									>Max auto</button
+							></div
+						></div
+						><p>Recursion tree v<sup>v<sup>v</sup></sup
+							>3<sup>2<sup>1</sup></sup></p
+						><div class="inner scroll zero"
+							><div id="tree" class="inner"></div
+						></div
+					></div
+					><div id="halldiv" class="inner middlediv hidden"
+						><p>Number hall</p
+						><div class="inner scroll zero"
+							><div id="hall" class="inner"></div
+						></div
+					></div
 				></div
 			></div
 			><div id="right" class="inner"
@@ -59,5 +81,6 @@
 		><script src="script.js"></script
 		><script src="notation.js"></script
 		><script src="tree.js"></script
+		><script src="hall.js"></script
 	></body
 </html>
